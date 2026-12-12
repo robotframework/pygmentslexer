@@ -1,0 +1,95 @@
+---input---
+*** Settings ***
+Documentation    Valid.
+Unknown Setting    value    other
+
+*** Bogus Section ***
+Some text
+
+*** Test Cases ***
+A Test
+    [Unknown]    value
+    [Return]    ${x}
+    Log    before end
+    END
+
+*** Keywords ***
+Stray Else
+    ELSE
+    EXCEPT    x
+    BREAK
+---tokens---
+'*** Settings ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Documentation' Keyword.Namespace
+'    '        Text.Whitespace
+'Valid.'      Literal.String.Doc
+'\n'          Text.Whitespace
+
+'Unknown Setting' Error
+'    '        Text.Whitespace
+'value'       Comment
+'    '        Text.Whitespace
+'other'       Comment
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Bogus Section ***' Error
+'\n'          Text.Whitespace
+
+'Some text'   Comment
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Test Cases ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'A Test'      Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'[Unknown]'   Error
+'    '        Text.Whitespace
+'value'       Comment
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'[Return]'    Error
+'    '        Text.Whitespace
+'${x}'        Comment
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'before end'  Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Error
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Keywords ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Stray Else'  Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'ELSE'        Error
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'EXCEPT'      Error
+'    '        Text.Whitespace
+'x'           Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'BREAK'       Error
+'\n'          Text.Whitespace

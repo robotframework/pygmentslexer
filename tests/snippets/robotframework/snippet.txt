@@ -1,0 +1,95 @@
+---input---
+${result} =    Run Process    ${command}    shell=True
+IF    $result.rc != 0
+    Log    Failed with ${result.rc}    level=WARN
+ELSE
+    VAR    ${output}    ${result.stdout}    scope=SUITE
+END
+[Setup]    Log    Preparing
+[Arguments]    ${x}
+RETURN    ${output}
+---tokens---
+'${'          Punctuation
+'result'      Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'    '        Text.Whitespace
+'Run Process' Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'command'     Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'shell=True'  Literal.String
+'\n'          Text.Whitespace
+
+'IF'          Keyword
+'    '        Text.Whitespace
+'$'           Punctuation
+'result'      Name.Variable
+'.'           Operator
+'rc'          Name
+' '           Text.Whitespace
+'!='          Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Failed with ' Literal.String
+'${'          Punctuation
+'result.rc'   Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'level=WARN'  Literal.String
+'\n'          Text.Whitespace
+
+'ELSE'        Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'VAR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'output'      Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'result.stdout' Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'scope'       Name.Attribute
+'='           Operator
+'SUITE'       Literal.String
+'\n'          Text.Whitespace
+
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'['           Punctuation
+'Setup'       Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Preparing'   Literal.String
+'\n'          Text.Whitespace
+
+'['           Punctuation
+'Arguments'   Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'x'           Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'RETURN'      Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'output'      Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace

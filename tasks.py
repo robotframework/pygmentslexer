@@ -1,121 +1,171 @@
-from pathlib import Path
+"""Developer tasks. Run `invoke --list` for an overview."""
+
+import os
+import re
+import shlex
+import shutil
+import subprocess
 import sys
+from pathlib import Path
 
 from invoke import task
 
-from rellu.tasks import clean
-from rellu import initialize_labels, Version, ReleaseNotesGenerator
+from upstream import copy_to_pygments, drift
+
+ROOT = Path(__file__).parent
+MODULE = ROOT / 'robotframeworklexer' / '__init__.py'
+BUILTINS = ROOT / 'robotframeworklexer' / '_robotframework_builtins.py'
+DEFAULT_CORPUS = ROOT.parent / 'robotframework' / 'atest' / 'testdata'
+
+# The tasks work on the repository, wherever invoke is run.
+os.chdir(ROOT)
 
 
-assert Path.cwd() == Path(__file__).parent
-
-REPOSITORY = 'robotframework/pygmentslexer'
-VERSION_PATH = Path('robotframeworklexer.py')
-RELEASE_NOTES_PATH = Path('docs/robotframeworklexer-{version}.rst')
-RELEASE_NOTES_TITLE = 'Robot Framework Lexer {version}'
-RELEASE_NOTES_INTRO = '''
-Robot Framework Lexer is a plugin for Pygments_ providing support for syntax
-highlighting.
-
-Robot Framework Lexer {version} is a new release with
-**UPDATE** enhancements and bug fixes. **ADD more intro stuff...**
-
-**REMOVE this section with final releases or if release notes contain
-all issues otherwise.**
-All issues targeted for Rellu {version.milestone} can be found from the
-`issue tracker`_.
-
-**REMOVE ``--pre`` from the next command with final releases.**
-If you have pip_ installed, just run
-
-::
-
-   pip install --pre --upgrade robotframeworklexer
-
-to install the latest available release or use
-
-::
-
-   pip install robotframeworklexer=={version}
-
-to install exactly this version. Alternatively you can download the source
-distribution from PyPI_ and install it manually.
-
-Robot Framework Lexer {version} was released on {date}.
-
-.. _Pygments: http://pygments.org/
-.. _Issue tracker: https://github.com/robotframework/robotframeworklexer/issues?q=milestone%3A{version.milestone}
-.. _pip: http://pip-installer.org
-.. _PyPI: https://pypi.python.org/pypi/robotframeworklexer
-'''
+def _command(*args):
+    """A command line of ``args``, quoted for the shell invoke uses."""
+    return subprocess.list2cmdline(args) if os.name == 'nt' else shlex.join(args)
 
 
 @task
-def set_version(ctx, version):
-    """Set project version in ``robotframeworklexer.py`` file.
+def test(c, corpus=None, k=None):
+    """Run the test suite, optionally against an RF test data corpus."""
+    env = {'RF_CORPUS': str(corpus)} if corpus else {}
+    cmd = 'pytest'
+    if k:
+        cmd += f' -k {_command(k)}'
+    c.run(cmd, env=env, pty=False)
 
-    Args:
-        version: Project version to set or ``dev`` to set development version.
 
-    Following PEP-440 compatible version numbers are supported:
-    - Final version like 3.0 or 3.1.2.
-    - Alpha, beta or release candidate with ``a``, ``b`` or ``rc`` postfix,
-      respectively, and an incremented number like 3.0a1 or 3.0.1rc1.
-    - Development version with ``.dev`` postix and an incremented number like
-      3.0.dev1 or 3.1a1.dev2.
+@task
+def lint(c):
+    """Check the code and its formatting with ruff."""
+    c.run('ruff check .')
+    c.run('ruff format --check .')
 
-    When the given version is ``dev``, the existing version number is updated
-    to the next suitable development version. For example, 3.0 -> 3.0.1.dev1,
-    3.1.1 -> 3.1.2.dev1, 3.2a1 -> 3.2a2.dev1, 3.2.dev1 -> 3.2.dev2.
+
+@task
+def goldens(c):
+    """Regenerate golden files for example files and snippets."""
+    c.run('pytest tests/examplefiles tests/snippets --update-goldens')
+
+
+@task
+def builtins(c):
+    """Regenerate the language data from the installed Robot Framework.
+
+    Use the Robot Framework version CI installs, so that the test comparing
+    the data with Robot Framework runs there.
     """
-    version = Version(version, VERSION_PATH)
-    version.write()
-    print(version)
+    c.run(_command(sys.executable, '-I', str(BUILTINS)))
 
 
 @task
-def print_version(ctx):
-    """Print the current project version."""
-    print(Version(path=VERSION_PATH))
+def bench(c):
+    """Run the benchmark comparing the new and the v1.1 lexer."""
+    script = ROOT / 'benchmarks' / 'bench.py'
+    if not script.exists():
+        sys.exit(f'Benchmark script {script} does not exist yet.')
+    c.run(_command(sys.executable, str(script)))
 
 
 @task
-def release_notes(ctx, version=None, username=None, password=None, write=False):
-    """Generates release notes based on issues in the issue tracker.
+def upstream(c, pygments):
+    """Copy the lexer, its data and the golden files into Pygments.
 
-    Args:
-        version:  Generate release notes for this version. If not given,
-                  generated them for the current version.
-        username: GitHub username.
-        password: GitHub password.
-        write:    When set to True, write release notes to a file overwriting
-                  possible existing file. Otherwise just print them to the
-                  terminal.
-
-    Username and password can also be specified using ``GITHUB_USERNAME`` and
-    ``GITHUB_PASSWORD`` environment variable, respectively. If they aren't
-    specified at all, communication with GitHub is anonymous and typically
-    pretty slow.
+    `--pygments` is the root of a Pygments checkout. The files are copied
+    byte for byte, except that the license lines of the modules become
+    Pygments' (see `upstream.relicense`).
     """
-    version = Version(version, VERSION_PATH)
-    file = RELEASE_NOTES_PATH if write else sys.stdout
-    generator = ReleaseNotesGenerator(REPOSITORY, RELEASE_NOTES_TITLE,
-                                      RELEASE_NOTES_INTRO)
-    generator.generate(version, username, password, file)
+    root = Path(pygments).resolve()
+    try:
+        written = copy_to_pygments(root)
+    except ValueError as error:
+        sys.exit(str(error))
+    for path in written:
+        print(f'Wrote {path.relative_to(root)}')
+    print(f"""
+Next, in {root}:
+  tox -e mapfiles      # or: python scripts/gen_mapfiles.py
+  pytest tests/examplefiles/robotframework tests/snippets/robotframework \\
+      --update-goldens # only for the old goldens, then review the diff
+  pytest
+See docs/upstream-port.md for the rest.""")
 
 
 @task
-def initialize(ctx, username=None, password=None):
-    """Initialize project by setting labels in the issue tracker.
+def upstream_drift(c):
+    """Compare the lexer and its data with Pygments' master branch.
 
-    Args:
-        username: GitHub username.
-        password: GitHub password.
-
-    Username and password can also be specified using ``GITHUB_USERNAME`` and
-    ``GITHUB_PASSWORD`` environment variable, respectively.
-
-    Should be executed when taking ``rellu`` tooling to use or when labels
-    it uses have changed.
+    Fetches them from GitHub. Fails only if Pygments has the new lexer
+    and it differs from this repository's.
     """
-    initialize_labels(REPOSITORY, username, password)
+    differ, report = drift()
+    print(report)
+    if differ:
+        sys.exit(1)
+
+
+@task
+def clean(c):
+    """Remove build and cache artifacts."""
+    for name in ('dist', 'build', '.pytest_cache', '.hypothesis'):
+        shutil.rmtree(ROOT / name, ignore_errors=True)
+    for dirpath, dirnames, _ in os.walk(ROOT):
+        for d in list(dirnames):
+            if d in ('.venv', '.git'):
+                dirnames.remove(d)
+            elif d == '__pycache__' or d.endswith('.egg-info'):
+                dirnames.remove(d)
+                shutil.rmtree(Path(dirpath) / d, ignore_errors=True)
+
+
+@task
+def build(c):
+    """Build sdist and wheel with flit."""
+    c.run('flit build')
+
+
+@task
+def publish(c, corpus=None):
+    """Run all tests, including the RF corpus comparison, and publish to PyPI.
+
+    The corpus is ``--corpus``, ``RF_CORPUS`` or
+    ``../robotframework/atest/testdata``; publishing aborts without it.
+    """
+    corpus = Path(corpus or os.environ.get('RF_CORPUS') or DEFAULT_CORPUS)
+    if not corpus.is_dir():
+        sys.exit(
+            f'RF test data not found at {corpus}. Clone Robot Framework next to this repository or give --corpus.'
+        )
+    version = _version()
+    tag = c.run(
+        'git describe --tags --exact-match', hide=True, warn=True
+    ).stdout.strip()
+    if tag != f'v{version}':
+        sys.exit(
+            f'Version {version} is not tagged v{version} at HEAD; see Releasing in CONTRIBUTING.md.'
+        )
+    clean(c)
+    test(c, corpus=corpus)
+    c.run('flit publish')
+
+
+VERSION = re.compile(r"^__version__ = ([\"'])(.*)\1$", re.MULTILINE)
+
+
+def _version():
+    match = VERSION.search(MODULE.read_text(encoding='utf-8'))
+    if not match:
+        sys.exit('Could not find __version__.')
+    return match.group(2)
+
+
+@task
+def set_version(c, version):
+    """Set `__version__` in robotframeworklexer/__init__.py."""
+    src = MODULE.read_text(encoding='utf-8')
+    new, n = VERSION.subn(f'__version__ = "{version}"', src)
+    if n != 1:
+        sys.exit('Could not find __version__.')
+    MODULE.write_text(new, encoding='utf-8')
+    print(f'Version set to {version}')

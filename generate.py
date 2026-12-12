@@ -1,23 +1,33 @@
 #!/usr/bin/env python
 
-"""Usage: generate.py inpath [outpath=out.html] [style=autumn]"""
+"""Highlight a Robot Framework file into a standalone HTML page."""
 
-import sys
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
-from robotframeworklexer import RobotFrameworkLexer
+from pygments.lexers import get_lexer_by_name
 
 
-def generate(inpath, outpath='out.html', style='autumn'):
-    with open(inpath) as infile:
-        with open(outpath, 'wb') as outfile:
-            formatter = HtmlFormatter(full=True, style=style, encoding='UTF-8')
-            highlight(infile.read(), RobotFrameworkLexer(), formatter, outfile)
+def generate(inpath, outpath='out.html', style='default'):
+    text = Path(inpath).read_text(encoding='utf-8')
+    # With an encoding, the page declares it and highlight returns bytes.
+    formatter = HtmlFormatter(full=True, style=style, encoding='utf-8')
+    Path(outpath).write_bytes(highlight(text, get_lexer_by_name('robot'), formatter))
     return outpath
 
 
 if __name__ == '__main__':
-    if 2 <= len(sys.argv) <= 4:
-        print(generate(*sys.argv[1:]))
-    else:
-        sys.exit(__doc__)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('inpath', help='Robot Framework file to highlight')
+    parser.add_argument(
+        '--out', default='out.html', help='output file (default: %(default)s)'
+    )
+    parser.add_argument(
+        '--style', default='default', help='Pygments style (default: %(default)s)'
+    )
+    args = parser.parse_args()
+    print(generate(args.inpath, args.out, args.style))

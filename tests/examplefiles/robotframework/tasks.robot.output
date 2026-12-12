@@ -1,0 +1,132 @@
+'*** Settings ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Documentation' Keyword.Namespace
+'     '       Text.Whitespace
+'An RPA file: tasks with a template from Task Template.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'Task Template' Keyword.Namespace
+'     '       Text.Whitespace
+'Archive Invoice' Name.Function
+'\n'          Text.Whitespace
+
+'Task Tags'   Keyword.Namespace
+'         '   Text.Whitespace
+'rpa'         Name.Tag
+'    '        Text.Whitespace
+'invoices'    Name.Tag
+'\n'          Text.Whitespace
+
+'Task Timeout' Keyword.Namespace
+'      '      Text.Whitespace
+'5 minutes'   Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Tasks ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Archive January' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'2026-01'     Literal.String
+'    '        Text.Whitespace
+'${'          Punctuation
+'INBOX'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Archive February' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Tags'        Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'monthly'     Name.Tag
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'2026-02'     Literal.String
+'    '        Text.Whitespace
+'${'          Punctuation
+'INBOX'       Name.Variable
+'}'           Punctuation
+'/february'   Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Archive Nothing' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Template'    Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'NONE'        Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Template disabled: this is a keyword call.' Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Variables ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'INBOX'       Name.Variable
+'}'           Punctuation
+'          '  Text.Whitespace
+'/data/inbox' Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Keywords ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Archive Invoice' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Arguments'   Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'month'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'folder'      Name.Variable
+'}'           Punctuation
+'='           Operator
+'${'          Punctuation
+'INBOX'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Archiving '  Literal.String
+'${'          Punctuation
+'month'       Name.Variable
+'}'           Punctuation
+' from '      Literal.String
+'${'          Punctuation
+'folder'      Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace

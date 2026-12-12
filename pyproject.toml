@@ -1,0 +1,113 @@
+[build-system]
+requires = ["flit_core>=3.12,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "robotframeworklexer"
+dynamic = ["version", "description"]
+readme = "README.md"
+requires-python = ">=3.9"
+license = "BSD-2-Clause"
+license-files = ["LICENSE.txt"]
+authors = [{name = "Pekka Klärck", email = "peke@iki.fi"}]
+keywords = ["pygments", "robotframework", "lexer", "syntax highlighting"]
+dependencies = ["pygments>=2.13"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Plugins",
+    "Framework :: Robot Framework",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Text Processing :: Filters",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/robotframework/pygmentslexer"
+Source = "https://github.com/robotframework/pygmentslexer"
+Issues = "https://github.com/robotframework/pygmentslexer/issues"
+Changelog = "https://github.com/robotframework/pygmentslexer/blob/master/docs/robotframeworklexer-2.0.rst"
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis", "robotframework>=7.2", "invoke", "flit", "ruff"]
+
+[project.entry-points."pygments.lexers"]
+robotframework = "robotframeworklexer:RobotFrameworkLexer"
+
+[tool.flit.module]
+name = "robotframeworklexer"
+
+[tool.ruff]
+target-version = "py39"
+# Pygments' style: it sets no line length, so ruff's default of 88 applies,
+# and its code uses single quotes. Pygments itself runs no formatter.
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "W",
+  "C90",
+  "I",
+  "N",
+  "B",
+  "PYI",
+  "PL",
+  "PTH",
+  "UP",
+  "A",
+  "C4",
+  "DTZ",
+  "ISC",
+  "ICN",
+  "INP",
+  "PIE",
+  "T20",
+  "PYI",
+  "PT",
+  "RSE",
+  "RET",
+  "SIM",
+  "RUF",
+]
+# Like Pygments, no line length check: the formatter wraps the code, and
+# what is longer is a string or comment better left in one piece.
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "single"
+# The modules that go to Pygments keep Pygments' module header, an indented
+# docstring the formatter would dedent (upstream.relicense and Pygments'
+# header check rely on it). The data part of _robotframework_builtins is
+# written by its own generator.
+exclude = [
+  "robotframeworklexer/robotframework.py",
+  "robotframeworklexer/_robotframework_builtins.py",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests are no package (they import util through pytest's rootdir), and the
+# numbers in their assertions are the expected values.
+"tests/**" = ["INP001", "PLR2004"]
+# Command line scripts print their results.
+"benchmarks/**" = ["T201"]
+"generate.py" = ["T201"]
+# The invoke task `test` is no pytest test.
+"tasks.py" = ["T201", "PT028"]
+# Robot Framework's translations, not ASCII on purpose.
+"robotframeworklexer/_robotframework_builtins.py" = ["RUF001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["robotframeworklexer", "util"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

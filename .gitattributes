@@ -1,0 +1,2 @@
+# Golden files and the round trip tests need the line ends as committed.
+* text=auto eol=lf

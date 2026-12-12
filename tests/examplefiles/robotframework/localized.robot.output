@@ -1,0 +1,177 @@
+'Language: German' Comment.Preproc
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Einstellungen ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Dokumentation' Keyword.Namespace
+'     '       Text.Whitespace
+'Tests für den Warenkorb.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'Bibliothek'  Keyword.Namespace
+'        '    Text.Whitespace
+'Collections' Name.Namespace
+'\n'          Text.Whitespace
+
+'Ressource'   Keyword.Namespace
+'         '   Text.Whitespace
+'gemeinsam.resource' Name.Namespace
+'\n'          Text.Whitespace
+
+'Suite Setup' Keyword.Namespace
+'       '     Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Start'       Literal.String
+'\n'          Text.Whitespace
+
+'Task Tags'   Keyword.Namespace
+'         '   Text.Whitespace
+'schnell'     Name.Tag
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Settings ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Bibliothek'  Keyword.Namespace
+'        '    Text.Whitespace
+'String'      Name.Namespace
+'\n'          Text.Whitespace
+
+'Library'     Keyword.Namespace
+'           ' Text.Whitespace
+'OperatingSystem' Name.Namespace
+'\n'          Text.Whitespace
+
+'Test Timeout' Keyword.Namespace
+'      '      Text.Whitespace
+'1 min'       Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Variablen ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'NAME'        Name.Variable
+'}'           Punctuation
+'           ' Text.Whitespace
+'Anna'        Literal.String
+'\n'          Text.Whitespace
+
+'@{'          Punctuation
+'LISTE'       Name.Variable
+'}'           Punctuation
+'          '  Text.Whitespace
+'eins'        Literal.String
+'    '        Text.Whitespace
+'zwei'        Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Testfälle ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Begrüßung Funktioniert' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Dokumentation' Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Prüft die Begrüßung.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Tags'        Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'gruss'       Name.Tag
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Angenommen ' Generic.Emph
+'Begrüße'     Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'NAME'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Dann '       Generic.Emph
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Fertig'      Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'FOR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'eintrag'     Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'IN'          Keyword
+'    '        Text.Whitespace
+'@{'          Punctuation
+'LISTE'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'eintrag'     Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Schlüsselwörter ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Begrüße'     Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Dokumentation' Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Gibt eine Begrüßung aus.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Argumente'   Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'wer'         Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Hallo, '     Literal.String
+'${'          Punctuation
+'wer'         Name.Variable
+'}'           Punctuation
+'!'           Literal.String
+'\n'          Text.Whitespace

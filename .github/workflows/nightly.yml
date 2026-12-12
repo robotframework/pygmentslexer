@@ -1,0 +1,77 @@
+name: Nightly
+
+# Tests with new Pygments and Robot Framework versions before a pull request
+# meets them. A failure here is an early warning, not a bug in this
+# repository: see "A new Robot Framework version" in CONTRIBUTING.md.
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    # The development branches may break at any time: show it, but do not
+    # fail the run for them.
+    continue-on-error: ${{ matrix.may-fail }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # A new Robot Framework release, with the test data of its tag. Shows
+          # when the language data must be regenerated.
+          - name: Robot Framework release
+            robot: release
+            pygments: release
+            may-fail: false
+          # Changes in Pygments before they are released, for example to the
+          # golden files through PythonLexer.
+          - name: Pygments master
+            robot: pinned
+            pygments: master
+            may-fail: true
+          # New Robot Framework syntax, before it is released.
+          - name: Robot Framework master
+            robot: master
+            pygments: release
+            may-fail: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -e .[dev]
+      - name: Choose the Robot Framework version
+        id: robot
+        run: |
+          case "${{ matrix.robot }}" in
+            pinned)  pip install robotframework==7.5.1; ref=v7.5.1 ;;
+            release) pip install --upgrade robotframework
+                     ref=v$(python -c 'from robot.version import VERSION; print(VERSION)') ;;
+            master)  ref=master ;;
+          esac
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: robotframework/robotframework
+          ref: ${{ steps.robot.outputs.ref }}
+          path: rf-src
+      - if: matrix.robot == 'master'
+        run: pip install ./rf-src
+      - if: matrix.pygments == 'master'
+        run: pip install --upgrade git+https://github.com/pygments/pygments.git@master
+      - run: invoke test --corpus rf-src/atest/testdata
+      # The language data test skips when the installed Robot Framework is
+      # not the one the data was generated from: compare it here instead.
+      - name: The language data is current
+        run: |
+          data=robotframeworklexer/_robotframework_builtins.py
+          cp "$data" "$RUNNER_TEMP/builtins.py"
+          python -I "$RUNNER_TEMP/builtins.py"
+          diff <(grep -v '^ROBOT_FRAMEWORK_VERSION' "$data") \
+               <(grep -v '^ROBOT_FRAMEWORK_VERSION' "$RUNNER_TEMP/builtins.py")

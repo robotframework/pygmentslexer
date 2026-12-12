@@ -1,0 +1,1784 @@
+'This free text before the first header is an implicit comment section.' Comment
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Settings ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Documentation' Keyword.Namespace
+'     '       Text.Whitespace
+'Shopping cart tests.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'...'         Punctuation
+'               ' Text.Whitespace
+'Second documentation line with ' Literal.String.Doc
+'${'          Punctuation
+'VARIABLE'    Name.Variable
+'}'           Punctuation
+' and '       Literal.String.Doc
+'\\n'         Literal.String.Escape
+' escape.'    Literal.String.Doc
+'\n'          Text.Whitespace
+
+'Metadata'    Keyword.Namespace
+'          '  Text.Whitespace
+'Version'     Name.Attribute
+'    '        Text.Whitespace
+'2.4.1'       Literal.String
+'\n'          Text.Whitespace
+
+'Metadata'    Keyword.Namespace
+'          '  Text.Whitespace
+'Owner'       Name.Attribute
+'      '      Text.Whitespace
+'QA team'     Literal.String
+'\n'          Text.Whitespace
+
+'Name'        Keyword.Namespace
+'              ' Text.Whitespace
+'Shopping Cart' Literal.String
+'\n'          Text.Whitespace
+
+'Library'     Keyword.Namespace
+'           ' Text.Whitespace
+'Collections' Name.Namespace
+'\n'          Text.Whitespace
+
+'Library'     Keyword.Namespace
+'           ' Text.Whitespace
+'OperatingSystem' Name.Namespace
+'\n'          Text.Whitespace
+
+'Library'     Keyword.Namespace
+'           ' Text.Whitespace
+'String'      Name.Namespace
+'    '        Text.Whitespace
+'AS'          Keyword
+'    '        Text.Whitespace
+'Str'         Name.Namespace
+'\n'          Text.Whitespace
+
+'Library'     Keyword.Namespace
+'           ' Text.Whitespace
+'DateTime'    Name.Namespace
+'    '        Text.Whitespace
+'WITH NAME'   Keyword
+'    '        Text.Whitespace
+'DT'          Name.Namespace
+'\n'          Text.Whitespace
+
+'Library'     Keyword.Namespace
+'           ' Text.Whitespace
+'ShopLibrary' Name.Namespace
+'    '        Text.Whitespace
+'${'          Punctuation
+'BASE_URL'    Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'timeout=10s' Literal.String
+'    '        Text.Whitespace
+'AS'          Keyword
+'    '        Text.Whitespace
+'Shop'        Name.Namespace
+'\n'          Text.Whitespace
+
+'Resource'    Keyword.Namespace
+'          '  Text.Whitespace
+'common.resource' Name.Namespace
+'\n'          Text.Whitespace
+
+'Variables'   Keyword.Namespace
+'         '   Text.Whitespace
+'variables.py' Name.Namespace
+'    '        Text.Whitespace
+'${'          Punctuation
+'ENV'         Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'Suite Setup' Keyword.Namespace
+'       '     Text.Whitespace
+'Open Shop'   Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'BASE_URL'    Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'Suite Teardown' Keyword.Namespace
+'    '        Text.Whitespace
+'Close Shop'  Name.Function
+'\n'          Text.Whitespace
+
+'Task Setup'  Keyword.Namespace
+'        '    Text.Whitespace
+'Reset Cart'  Name.Function
+'\n'          Text.Whitespace
+
+'Task Teardown' Keyword.Namespace
+'     '       Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Task finished' Literal.String
+'\n'          Text.Whitespace
+
+'Task Timeout' Keyword.Namespace
+'      '      Text.Whitespace
+'2 minutes'   Literal.String
+'\n'          Text.Whitespace
+
+'Force Tags'  Keyword.Namespace
+'        '    Text.Whitespace
+'regression'  Name.Tag
+'\n'          Text.Whitespace
+
+'Default Tags' Keyword.Namespace
+'      '      Text.Whitespace
+'nightly'     Name.Tag
+'\n'          Text.Whitespace
+
+'Keyword Tags' Keyword.Namespace
+'      '      Text.Whitespace
+'cart'        Name.Tag
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Variables ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'BASE_URL'    Name.Variable
+'}'           Punctuation
+'       '     Text.Whitespace
+'https://shop.example.com' Literal.String
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'COUNT'       Name.Variable
+': int'       Keyword.Type
+'}'           Punctuation
+'     '       Text.Whitespace
+'42'          Literal.String
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'RATIO'       Name.Variable
+': float'     Keyword.Type
+'}'           Punctuation
+'   '         Text.Whitespace
+'0.75'        Literal.String
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'NAMES'       Name.Variable
+': list[str]' Keyword.Type
+'}'           Punctuation
+'    '        Text.Whitespace
+'alice'       Literal.String
+'    '        Text.Whitespace
+'bob'         Literal.String
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'EMPTY_VALUE' Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'EMPTY'       Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'HEX'         Name.Variable
+'}'           Punctuation
+'            ' Text.Whitespace
+'${'          Punctuation
+'0x1F'        Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'PATH'        Name.Variable
+'}'           Punctuation
+'           ' Text.Whitespace
+'%{'          Punctuation
+'HOME'        Name.Variable
+'='           Operator
+'/tmp'        Literal.String
+'}'           Punctuation
+'/shop'       Literal.String
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'JOINED'      Name.Variable
+'}'           Punctuation
+'         '   Text.Whitespace
+'one'         Literal.String
+'    '        Text.Whitespace
+'two'         Literal.String
+'    '        Text.Whitespace
+'three'       Literal.String
+'    '        Text.Whitespace
+'separator'   Name.Attribute
+'='           Operator
+'-'           Literal.String
+'\n'          Text.Whitespace
+
+'@{'          Punctuation
+'USERS'       Name.Variable
+'}'           Punctuation
+'          '  Text.Whitespace
+'alice'       Literal.String
+'    '        Text.Whitespace
+'bob'         Literal.String
+'    '        Text.Whitespace
+'carol'       Literal.String
+'\n'          Text.Whitespace
+
+'@{'          Punctuation
+'MIXED'       Name.Variable
+'}'           Punctuation
+'          '  Text.Whitespace
+'${'          Punctuation
+'1'           Name.Constant
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'TRUE'        Name.Constant
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'NONE'        Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'&{'          Punctuation
+'CREDENTIALS' Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'user=alice'  Literal.String
+'    '        Text.Whitespace
+'password=secret' Literal.String
+'\n'          Text.Whitespace
+
+'&{'          Punctuation
+'OPTIONS'     Name.Variable
+'}'           Punctuation
+'        '    Text.Whitespace
+'retries='    Literal.String
+'${'          Punctuation
+'3'           Name.Constant
+'}'           Punctuation
+'    '        Text.Whitespace
+'verbose='    Literal.String
+'${'          Punctuation
+'FALSE'       Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'CALCULATED'  Name.Variable
+'}'           Punctuation
+'     '       Text.Whitespace
+'${{'         Punctuation
+' '           Text.Whitespace
+'$'           Punctuation
+'COUNT'       Name.Variable
+' '           Text.Whitespace
+'*'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'}}'          Punctuation
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'NESTED'      Name.Variable
+'}'           Punctuation
+'         '   Text.Whitespace
+'${'          Punctuation
+'CREDENTIALS' Name.Variable
+'}'           Punctuation
+'['           Punctuation
+'user'        Name.Variable
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'${'          Punctuation
+'LONG_LIST'   Name.Variable
+'}'           Punctuation
+'      '      Text.Whitespace
+'first'       Literal.String
+'\n'          Text.Whitespace
+
+'...'         Punctuation
+'               ' Text.Whitespace
+'second'      Literal.String
+'\n'          Text.Whitespace
+
+'...'         Punctuation
+'               ' Text.Whitespace
+'third'       Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Test Cases ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Add Single Item' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Documentation' Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Adds one item and checks the total.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Tags'        Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'cart'        Name.Tag
+'    '        Text.Whitespace
+'quick'       Name.Tag
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Setup'       Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Reset Cart'  Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Timeout'     Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'30 seconds'  Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Template'    Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'NONE'        Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Add Item'    Name.Function
+'    '        Text.Whitespace
+'apple'       Literal.String
+'    '        Text.Whitespace
+'1'           Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'${'          Punctuation
+'total'       Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'    '        Text.Whitespace
+'Get Total'   Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Should Be Equal As Numbers' Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'total'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'1.5'         Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'# A full line comment' Comment
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Done'        Literal.String
+'    '        Text.Whitespace
+'# a trailing comment' Comment
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Teardown'    Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Teardown of the test' Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Login With Gherkin Style' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Given '      Generic.Emph
+'the shop is open' Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'When '       Generic.Emph
+'the user logs in as "alice" with password "secret"' Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'And '        Generic.Emph
+'the user opens the cart' Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Then '       Generic.Emph
+'the cart should be empty' Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'But '        Generic.Emph
+'no error should be shown' Name.Function
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Templated Test' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Template'    Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Add Items Should Give Total' Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'apple'       Literal.String
+'     '       Text.Whitespace
+'1.5'         Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'banana'      Literal.String
+'    '        Text.Whitespace
+'${'          Punctuation
+'2.0'         Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'FOR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'fruit'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'IN'          Keyword
+'    '        Text.Whitespace
+'cherry'      Literal.String
+'    '        Text.Whitespace
+'plum'        Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'${'          Punctuation
+'fruit'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'1'           Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Loops'       Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'FOR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'item'        Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'IN'          Keyword
+'    '        Text.Whitespace
+'apple'       Literal.String
+'    '        Text.Whitespace
+'banana'      Literal.String
+'    '        Text.Whitespace
+'cherry'      Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'item'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'FOR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'index'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'IN RANGE'    Keyword
+'    '        Text.Whitespace
+'10'          Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'index'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'IF'          Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'index'       Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'    '        Text.Whitespace
+'BREAK'       Keyword
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'IF'          Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'index'       Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'%'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'    '        Text.Whitespace
+'CONTINUE'    Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'FOR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'index'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'item'        Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'IN ENUMERATE' Keyword
+'    '        Text.Whitespace
+'@{'          Punctuation
+'USERS'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'start'       Name.Attribute
+'='           Operator
+'1'           Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'index'       Name.Variable
+'}'           Punctuation
+': '          Literal.String
+'${'          Punctuation
+'item'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'FOR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'name'        Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'price'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'IN ZIP'      Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'NAMES'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'PRICES'      Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'mode'        Name.Attribute
+'='           Operator
+'SHORTEST'    Literal.String
+'    '        Text.Whitespace
+'fill'        Name.Attribute
+'='           Operator
+'0'           Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log Many'    Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'name'        Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'price'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Conditionals' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'IF'          Keyword
+'    '        Text.Whitespace
+'$'           Punctuation
+'COUNT'       Name.Variable
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'10'          Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Many'        Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'ELSE IF'     Keyword
+'    '        Text.Whitespace
+'$'           Punctuation
+'COUNT'       Name.Variable
+' '           Text.Whitespace
+'>'           Operator
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Some'        Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'ELSE'        Keyword
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Few'         Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'IF'          Keyword
+'    '        Text.Whitespace
+"'"           Literal.String.Single
+'${'          Punctuation
+'BASE_URL'    Name.Variable
+'}'           Punctuation
+"'"           Literal.String.Single
+'.'           Operator
+'startswith'  Name
+'('           Punctuation
+"'"           Literal.String.Single
+'https'       Literal.String.Single
+"'"           Literal.String.Single
+')'           Punctuation
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Secure'      Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'${'          Punctuation
+'status'      Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'    '        Text.Whitespace
+'IF'          Keyword
+'    '        Text.Whitespace
+'$'           Punctuation
+'COUNT'       Name.Variable
+'    '        Text.Whitespace
+'Set Variable' Name.Function
+'    '        Text.Whitespace
+'yes'         Literal.String
+'    '        Text.Whitespace
+'ELSE'        Keyword
+'    '        Text.Whitespace
+'Set Variable' Name.Function
+'    '        Text.Whitespace
+'no'          Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'IF'          Keyword
+'    '        Text.Whitespace
+'$'           Punctuation
+'COUNT'       Name.Variable
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'1'           Literal.Number.Integer
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'one'         Literal.String
+'    '        Text.Whitespace
+'ELSE IF'     Keyword
+'    '        Text.Whitespace
+'$'           Punctuation
+'COUNT'       Name.Variable
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'two'         Literal.String
+'    '        Text.Whitespace
+'ELSE'        Keyword
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'other'       Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'${'          Punctuation
+'x'           Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'y'           Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'    '        Text.Whitespace
+'IF'          Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'TRUE'        Name.Constant
+'}'           Punctuation
+'    '        Text.Whitespace
+'Create List' Name.Function
+'    '        Text.Whitespace
+'1'           Literal.String
+'    '        Text.Whitespace
+'2'           Literal.String
+'    '        Text.Whitespace
+'ELSE'        Keyword
+'    '        Text.Whitespace
+'Create List' Name.Function
+'    '        Text.Whitespace
+'3'           Literal.String
+'    '        Text.Whitespace
+'4'           Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Error Handling' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'TRY'         Keyword
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Fail'        Name.Function
+'    '        Text.Whitespace
+'Something went wrong' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'EXCEPT'      Keyword
+'    '        Text.Whitespace
+'Something *' Literal.String
+'    '        Text.Whitespace
+'type'        Name.Attribute
+'='           Operator
+'GLOB'        Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'glob matched' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'EXCEPT'      Keyword
+'    '        Text.Whitespace
+'ValueError: .*' Literal.String
+'    '        Text.Whitespace
+'type'        Name.Attribute
+'='           Operator
+'REGEXP'      Literal.String
+'    '        Text.Whitespace
+'AS'          Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'error'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'error'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'EXCEPT'      Keyword
+'    '        Text.Whitespace
+'AS'          Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'error'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'error'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'ELSE'        Keyword
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'No error'    Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'FINALLY'     Keyword
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Always'      Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'While And Groups' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'${'          Punctuation
+'n'           Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'    '        Text.Whitespace
+'Set Variable' Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'0'           Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'WHILE'       Keyword
+'    '        Text.Whitespace
+'$'           Punctuation
+'n'           Name.Variable
+' '           Text.Whitespace
+'<'           Operator
+' '           Text.Whitespace
+'5'           Literal.Number.Integer
+'    '        Text.Whitespace
+'limit'       Name.Attribute
+'='           Operator
+'10'          Literal.String
+'    '        Text.Whitespace
+'on_limit'    Name.Attribute
+'='           Operator
+'pass'        Literal.String
+'    '        Text.Whitespace
+'on_limit_message' Name.Attribute
+'='           Operator
+'Too many'    Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'${'          Punctuation
+'n'           Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'    '        Text.Whitespace
+'Evaluate'    Name.Function
+'    '        Text.Whitespace
+'$n + 1'      Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'WHILE'       Keyword
+'    '        Text.Whitespace
+'True'        Keyword.Constant
+'    '        Text.Whitespace
+'limit'       Name.Attribute
+'='           Operator
+'3x'          Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'BREAK'       Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'GROUP'       Keyword
+'    '        Text.Whitespace
+'Prepare data' Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Create File' Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'TEMPDIR'     Name.Variable
+'}'           Punctuation
+'/data.txt'   Literal.String
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'TEMPDIR'     Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Variables And Values' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'VAR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'name'        Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'value'       Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'VAR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'local'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'value'       Literal.String
+'    '        Text.Whitespace
+'scope'       Name.Attribute
+'='           Operator
+'TEST'        Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'VAR'         Keyword
+'    '        Text.Whitespace
+'@{'          Punctuation
+'items'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'a'           Literal.String
+'    '        Text.Whitespace
+'b'           Literal.String
+'    '        Text.Whitespace
+'c'           Literal.String
+'    '        Text.Whitespace
+'scope'       Name.Attribute
+'='           Operator
+'SUITE'       Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'VAR'         Keyword
+'    '        Text.Whitespace
+'&{'          Punctuation
+'pairs'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'a=1'         Literal.String
+'    '        Text.Whitespace
+'b=2'         Literal.String
+'    '        Text.Whitespace
+'scope'       Name.Attribute
+'='           Operator
+'GLOBAL'      Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'VAR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'text'        Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'first'       Literal.String
+'    '        Text.Whitespace
+'second'      Literal.String
+'    '        Text.Whitespace
+'separator'   Name.Attribute
+'='           Operator
+'\\n'         Literal.String.Escape
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'EMPTY'       Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'SPACE'       Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'TRUE'        Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'FALSE'       Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'NONE'        Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'null'        Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'1'           Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'-1.5'        Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'1e3'         Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'0x1F'        Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'0o17'        Name.Constant
+'}'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'0b101'       Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'CREDENTIALS' Name.Variable
+'}'           Punctuation
+'['           Punctuation
+'user'        Name.Variable
+']'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'USERS'       Name.Variable
+'}'           Punctuation
+'['           Punctuation
+'0'           Name.Variable
+']'           Punctuation
+' '           Literal.String
+'${'          Punctuation
+'MATRIX'      Name.Variable
+'}'           Punctuation
+'['           Punctuation
+'1'           Name.Variable
+']'           Punctuation
+'['           Punctuation
+'2'           Name.Variable
+']'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'prefix_'     Name.Variable
+'${'          Punctuation
+'kind'        Name.Variable
+'}'           Punctuation
+'_suffix'     Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'a'           Name.Variable
+'${'          Punctuation
+'b'           Name.Variable
+'}'           Punctuation
+'}'           Punctuation
+' '           Literal.String
+'%{'          Punctuation
+'HOME'        Name.Variable
+'='           Operator
+'/tmp'        Literal.String
+'}'           Punctuation
+' '           Literal.String
+'%{'          Punctuation
+'PATH'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${{'         Punctuation
+' '           Text.Whitespace
+'$'           Punctuation
+'COUNT'       Name.Variable
+' '           Text.Whitespace
+'+'           Operator
+' '           Text.Whitespace
+'len'         Name.Builtin
+'('           Punctuation
+'$'           Punctuation
+'USERS'       Name.Variable
+')'           Punctuation
+' '           Text.Whitespace
+'}}'          Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${{'         Punctuation
+' '           Text.Whitespace
+'['           Punctuation
+'x'           Name
+' '           Text.Whitespace
+'for'         Keyword
+' '           Text.Whitespace
+'x'           Name
+' '           Text.Whitespace
+'in'          Operator.Word
+' '           Text.Whitespace
+'range'       Name.Builtin
+'('           Punctuation
+'3'           Literal.Number.Integer
+')'           Punctuation
+']'           Punctuation
+' '           Text.Whitespace
+'}}'          Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Escapes: '   Literal.String
+'\\n'         Literal.String.Escape
+' '           Literal.String
+'\\t'         Literal.String.Escape
+' '           Literal.String
+'\\\\'        Literal.String.Escape
+' '           Literal.String
+'\\$'         Literal.String.Escape
+'{not a variable} ' Literal.String
+'\\x41'       Literal.String.Escape
+' '           Literal.String
+'\\u00e4'     Literal.String.Escape
+' '           Literal.String
+'\\U0001F600' Literal.String.Escape
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'@{'          Punctuation
+'USERS'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'&{'          Punctuation
+'CREDENTIALS' Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${unclosed'  Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'$not_a_variable' Literal.String
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Continuation Lines' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log Many'    Name.Function
+'    '        Text.Whitespace
+'first'       Literal.String
+'    '        Text.Whitespace
+'second'      Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'...'         Punctuation
+'    '        Text.Whitespace
+'third'       Literal.String
+'    '        Text.Whitespace
+'fourth'      Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'...'         Punctuation
+'    '        Text.Whitespace
+'fifth'       Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Create Dictionary' Name.Function
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'...'         Punctuation
+'    '        Text.Whitespace
+'key=value'   Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'...'         Punctuation
+'    '        Text.Whitespace
+'other='      Literal.String
+'${'          Punctuation
+'1'           Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Tasks ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Process Orders' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Documentation' Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Tasks use the same syntax as tests.' Literal.String.Doc
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Tags'        Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'rpa'         Name.Tag
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'FOR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'order'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'IN'          Keyword
+'    '        Text.Whitespace
+'@{'          Punctuation
+'ORDERS'      Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'Process Order' Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'order'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Keywords ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Add Items Should Give Total' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Documentation' Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+"Templated test body: arguments are the keyword's input." Literal.String.Doc
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Arguments'   Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'item'        Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'expected'    Name.Variable
+': float'     Keyword.Type
+'}'           Punctuation
+'='           Operator
+'0'           Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'${'          Punctuation
+'total'       Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'    '        Text.Whitespace
+'Get Total For' Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'item'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Should Be Equal As Numbers' Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'total'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'expected'    Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Add Item'    Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Arguments'   Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'name'        Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'quantity'    Name.Variable
+': int'       Keyword.Type
+'}'           Punctuation
+'='           Operator
+'1'           Literal.String
+'    '        Text.Whitespace
+'@{'          Punctuation
+'extra'       Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'&{'          Punctuation
+'options'     Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Tags'        Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'cart'        Name.Tag
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Timeout'     Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'10 seconds'  Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Setup'       Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Adding '     Literal.String
+'${'          Punctuation
+'name'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'name'        Name.Variable
+'}'           Punctuation
+' x '         Literal.String
+'${'          Punctuation
+'quantity'    Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Teardown'    Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Added '      Literal.String
+'${'          Punctuation
+'name'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Get Total'   Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Return'      Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'total'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Get Total For' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Arguments'   Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'${'          Punctuation
+'item'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'${'          Punctuation
+'price'       Name.Variable
+'}'           Punctuation
+' '           Text.Whitespace
+'='           Operator
+'    '        Text.Whitespace
+'Evaluate'    Name.Function
+'    '        Text.Whitespace
+'len($item) * 0.5' Literal.String
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'RETURN'      Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'price'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'Find First Even' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'['           Punctuation
+'Arguments'   Keyword.Namespace
+']'           Punctuation
+'    '        Text.Whitespace
+'@{'          Punctuation
+'numbers'     Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'FOR'         Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'number'      Name.Variable
+'}'           Punctuation
+'    '        Text.Whitespace
+'IN'          Keyword
+'    '        Text.Whitespace
+'@{'          Punctuation
+'numbers'     Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'IF'          Keyword
+'    '        Text.Whitespace
+'$'           Punctuation
+'number'      Name.Variable
+' '           Text.Whitespace
+'%'           Operator
+' '           Text.Whitespace
+'2'           Literal.Number.Integer
+' '           Text.Whitespace
+'=='          Operator
+' '           Text.Whitespace
+'0'           Literal.Number.Integer
+'\n'          Text.Whitespace
+
+'            ' Text.Whitespace
+'RETURN'      Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'number'      Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'        '    Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'END'         Keyword
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'RETURN'      Keyword
+'    '        Text.Whitespace
+'${'          Punctuation
+'NONE'        Name.Constant
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'The user logs in as "' Generic.Subheading
+'${'          Punctuation
+'user'        Name.Variable
+'}'           Punctuation
+'" with password "' Generic.Subheading
+'${'          Punctuation
+'password'    Name.Variable
+'}'           Punctuation
+'"'           Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'Logging in ' Literal.String
+'${'          Punctuation
+'user'        Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'The user '   Generic.Subheading
+'${'          Punctuation
+'action'      Name.Variable
+':'           Punctuation
+'opens|closes' Literal.String.Regex
+'}'           Punctuation
+' the cart'   Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'action'      Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'The cart should be ' Generic.Subheading
+'${'          Punctuation
+'state'       Name.Variable
+':'           Punctuation
+'\\w+'        Literal.String.Regex
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'Log'         Name.Function
+'    '        Text.Whitespace
+'${'          Punctuation
+'state'       Name.Variable
+'}'           Punctuation
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'The shop is open' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'No Operation' Name.Function
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'The user opens the cart' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'No Operation' Name.Function
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'The cart should be empty' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'No Operation' Name.Function
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'No error should be shown' Generic.Subheading
+'\n'          Text.Whitespace
+
+'    '        Text.Whitespace
+'No Operation' Name.Function
+'\n'          Text.Whitespace
+
+'\n'          Text.Whitespace
+
+'*** Comments ***' Generic.Heading
+'\n'          Text.Whitespace
+
+'Anything in this section is a comment.' Comment
+'\n'          Text.Whitespace
+
+'Even ${variables} and FOR loops.' Comment
+'\n'          Text.Whitespace

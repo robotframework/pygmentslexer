@@ -1,0 +1,24 @@
+name: Upstream drift
+
+# Compares the standalone lexer and its data with Pygments' master branch.
+# It does not run on pushes or pull requests, and it passes while the new
+# lexer is not in Pygments yet. It fails, and GitHub notifies, on drift.
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install invoke
+      - run: invoke upstream-drift

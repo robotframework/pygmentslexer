@@ -1,0 +1,96 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+
+  # All tests, including the comparison with Robot Framework over its own test
+  # data, with the Robot Framework version the language data is generated from.
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13', '3.14']
+        pygments: ['latest']
+        include:
+          # The declared minimum versions.
+          - os: ubuntu-latest
+            python-version: '3.9'
+            pygments: '2.13.0'
+          # Line ends, paths and the invoke tasks on other systems.
+          - os: windows-latest
+            python-version: '3.13'
+            pygments: 'latest'
+          - os: macos-latest
+            python-version: '3.13'
+            pygments: 'latest'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: robotframework/robotframework
+          ref: v7.5.1
+          path: rf-src
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
+      - run: pip install -e .[dev]
+      # The RF backend must match the corpus checked out above.
+      - run: pip install robotframework==7.5.1
+      - if: matrix.pygments != 'latest'
+        run: pip install pygments==${{ matrix.pygments }}
+      - run: invoke test --corpus rf-src/atest/testdata
+
+  # The standalone lexer as Pygments uses it: Robot Framework not installed.
+  # The tests that need it skip.
+  without-robot-framework:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -e .[dev]
+      - run: pip uninstall -y robotframework
+      - run: invoke test
+
+  # Every Robot Framework feature release, at its latest patch release. From
+  # 7.2 on, the RF backend lexes with it; older ones are not supported, and the
+  # plugin must fall back to the native backend. Without the comparison over
+  # Robot Framework's test data, which the `test` job makes with 7.5: the
+  # native classifier follows the current Robot Framework, and older versions
+  # do not know newer syntax.
+  robot-framework:
+    name: robot-framework (${{ matrix.robot }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        robot: ['6.0', '6.1', '7.0', '7.1', '7.2', '7.3', '7.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .[dev]
+      - run: pip install 'robotframework~=${{ matrix.robot }}.0'
+      - run: invoke test
