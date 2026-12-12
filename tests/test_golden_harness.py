@@ -14,7 +14,8 @@ def _setup(pytester, snippet):
     d = tests / 'snippets' / 'robotframework'
     d.mkdir(parents=True)
     f = d / 'x.txt'
-    f.write_text(snippet, encoding='utf-8')
+    # Bytes, so that Windows writes no CRLF: golden files have LF line ends.
+    f.write_bytes(snippet.encode('utf-8'))
     return f
 
 

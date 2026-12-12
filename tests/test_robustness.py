@@ -5,6 +5,7 @@ from __future__ import annotations
 import gc
 import html
 import re
+import sys
 import time
 from pathlib import Path
 
@@ -214,10 +215,14 @@ def best_times(*texts, runs=5, lex=lex_all):
     return best
 
 
+# Windows' process clock ticks in steps of 15.6 ms: a fast run may take 0.
+_CLOCK_STEP = 0.016 if sys.platform == 'win32' else 1e-3
+
+
 def check_linear(make, lex=lex_all, size=10_000):
     # 10x the input must not cost anywhere near 100x the time.
     small, large = best_times(make(size), make(10 * size), lex=lex)
-    assert large < max(small, 1e-3) * 50, (small, large)
+    assert large < max(small, _CLOCK_STEP) * 50, (small, large)
 
 
 def test_long_line_is_linear():

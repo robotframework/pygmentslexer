@@ -349,6 +349,9 @@ def test_one_line_text_naming_a_file_is_not_read(tmp_path, backend):
 
 
 @needs_rf_backend
+@pytest.mark.skipif(
+    sys.platform == 'win32', reason='Windows file names cannot contain "*"'
+)
 def test_one_line_text_is_lexed_not_read_as_a_path(tmp_path, monkeypatch):
     # Robot Framework reads a one-line str as a path: the text must reach
     # it as a StringIO, also when a file of that name exists.
