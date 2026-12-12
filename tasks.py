@@ -10,6 +10,7 @@ from pathlib import Path
 
 from invoke import task
 
+from preview import build as build_preview
 from upstream import copy_to_pygments, drift
 
 ROOT = Path(__file__).parent
@@ -57,6 +58,13 @@ def builtins(c):
     the data with Robot Framework runs there.
     """
     c.run(_command(sys.executable, '-I', str(BUILTINS)))
+
+
+@task
+def preview(c, target='build/preview'):
+    """Render the golden files with both backends into an HTML page."""
+    page = build_preview(ROOT / target)
+    print(f'Wrote {page}')
 
 
 @task

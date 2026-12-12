@@ -98,3 +98,20 @@ jobs:
       - run: pip install -e .[dev]
       - run: pip install 'robotframework~=${{ matrix.robot }}.0'
       - run: invoke test
+
+  # The golden files rendered with both backends side by side, as HTML pages
+  # to look at after the run: download the `preview` artifact.
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: pip install -e .[dev]
+      - run: pip install robotframework==7.5.1
+      - run: invoke preview
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: build/preview
