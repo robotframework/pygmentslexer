@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib.util
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -33,3 +35,10 @@ def test_set_version(tasks):
     tasks.set_version.body(None, '2.0')  # the function behind the task
     assert tasks._version() == '2.0'
     assert '__version__ = "2.0"\n' in tasks.MODULE.read_text(encoding='utf-8')
+
+
+def test_tasks_load_without_pygments():
+    """The upstream drift workflow installs only invoke."""
+    pytest.importorskip('invoke')
+    code = "import sys; sys.modules['pygments'] = None; import tasks"
+    subprocess.run([sys.executable, '-c', code], cwd=ROOT, check=True)
