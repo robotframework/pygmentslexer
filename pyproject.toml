@@ -34,7 +34,7 @@ classifiers = [
 Homepage = "https://github.com/robotframework/pygmentslexer"
 Source = "https://github.com/robotframework/pygmentslexer"
 Issues = "https://github.com/robotframework/pygmentslexer/issues"
-Changelog = "https://github.com/robotframework/pygmentslexer/blob/master/docs/robotframeworklexer-2.0.rst"
+Changelog = "https://github.com/robotframework/pygmentslexer/blob/main/docs/robotframeworklexer-2.0.rst"
 
 [project.optional-dependencies]
 dev = ["pytest", "hypothesis", "robotframework>=7.2", "invoke", "flit", "ruff"]
