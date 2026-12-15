@@ -10,7 +10,6 @@ from pathlib import Path
 
 from invoke import task
 
-from preview import build as build_preview
 from upstream import copy_to_pygments, drift
 
 ROOT = Path(__file__).parent
@@ -63,6 +62,9 @@ def builtins(c):
 @task
 def preview(c, target='build/preview'):
     """Render the golden files with both backends into an HTML page."""
+    # Needs Pygments, which the other tasks must load without.
+    from preview import build as build_preview  # noqa: PLC0415
+
     page = build_preview(ROOT / target)
     print(f'Wrote {page}')
 
