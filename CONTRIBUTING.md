@@ -116,7 +116,7 @@ too. CI also runs the tests with the minimum versions, Python 3.9 and Pygments
 | `lint` | `ruff check` and `ruff format --check` |
 | `test` | All tests with Robot Framework 7.5.1 and its test data: Python 3.9 to 3.14 with the latest Pygments, Python 3.9 with Pygments 2.13.0 (the minimum), and Windows and macOS with Python 3.13 |
 | `without-robot-framework` | The standalone lexer as Pygments uses it; the tests that need Robot Framework skip |
-| `preview` | Renders the golden files with both backends side by side, as HTML pages in the `preview` artifact of the run |
+| `preview` | Renders the golden files with both backends side by side, as an HTML page linked in the summary of the run |
 | `robot-framework` | Every Robot Framework feature release from 6.0 to 7.4, at its latest patch release: from 7.2 on the RF backend lexes with it, older ones must fall back to the native backend. Without the comparison over the test data, as older versions do not know newer syntax. |
 
 `.github/workflows/nightly.yml` runs every night, and by hand:
