@@ -99,8 +99,9 @@ jobs:
       - run: pip install 'robotframework~=${{ matrix.robot }}.0'
       - run: invoke test
 
-  # The golden files rendered with both backends side by side, as HTML pages
-  # to look at after the run: download the `preview` artifact.
+  # The golden files rendered with both backends side by side, as one HTML
+  # page. It is uploaded without a zip, so that the link in the run's summary
+  # leads to the page itself.
   preview:
     runs-on: ubuntu-latest
     steps:
@@ -111,7 +112,14 @@ jobs:
       - run: pip install -e .[dev]
       - run: pip install robotframework==7.5.1
       - run: invoke preview
-      - uses: actions/upload-artifact@v7
+      # An artifact without a zip is named after its file.
+      - run: mv build/preview/index.html build/preview/preview.html
+      - id: upload
+        uses: actions/upload-artifact@v7
         with:
-          name: preview
-          path: build/preview
+          path: build/preview/preview.html
+          archive: false
+          if-no-files-found: error
+      - run: echo "[Open the preview of the golden files]($URL)" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          URL: ${{ steps.upload.outputs.artifact-url }}
